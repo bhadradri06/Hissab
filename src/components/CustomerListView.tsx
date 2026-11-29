@@ -3,9 +3,11 @@ import type { CustomerSummary, LanguageCode } from '../types';
 import type { TranslationDict } from '../i18n/translations';
 import type { CustomerFilter } from './DashboardView';
 import { CustomerCard } from './CustomerCard';
+import { DemoUpiNotice } from './DemoUpiNotice';
 
 interface CustomerListViewProps {
   summaries: CustomerSummary[];
+  upiId: string;
   language: LanguageCode;
   searchQuery: string;
   filter: CustomerFilter;
@@ -16,10 +18,12 @@ interface CustomerListViewProps {
   onSelectCustomer: (customerId: string) => void;
   onSendReminder: (summary: CustomerSummary) => void;
   onExportAllCsv: () => void;
+  onSetShopUpiId: () => void;
 }
 
 export function CustomerListView({
   summaries,
+  upiId,
   language,
   searchQuery,
   filter,
@@ -30,6 +34,7 @@ export function CustomerListView({
   onSelectCustomer,
   onSendReminder,
   onExportAllCsv,
+  onSetShopUpiId,
 }: CustomerListViewProps) {
   const filterOptions: Array<{ key: CustomerFilter; label: string }> = [
     { key: 'all', label: t.filterAll },
@@ -117,6 +122,8 @@ export function CustomerListView({
           ))}
         </div>
       )}
+
+      <DemoUpiNotice upiId={upiId} t={t} onSetShopUpiId={onSetShopUpiId} />
     </div>
   );
 }

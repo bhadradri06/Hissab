@@ -3,6 +3,7 @@ import {
   ChevronDown,
   Clock,
   Home,
+  List,
   MessageCircle,
   Moon,
   Plus,
@@ -56,6 +57,7 @@ import { ConfirmModal } from './components/ConfirmModal';
 import { ScreenshotModal } from './components/ScreenshotModal';
 import { TodaysCollectionsModal } from './components/TodaysCollectionsModal';
 import { AccountStatementModal } from './components/AccountStatementModal';
+import { RecentEntriesView } from './components/RecentEntriesView';
 
 function makeId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -804,6 +806,18 @@ export default function App() {
     setActiveTab(tab);
   };
 
+  const handleOpenUpiSettings = () => {
+    setSelectedCustomerId(null);
+    setActiveTab('settings');
+    window.setTimeout(() => {
+      const el = document.getElementById('shop-upi');
+      if (el instanceof HTMLInputElement) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.focus();
+      }
+    }, 80);
+  };
+
   const handleOpenWhatsApp = (summary: CustomerSummary) => {
     setWhatsappTarget({
       customer: summary.customer,
@@ -849,6 +863,7 @@ export default function App() {
           ? dashboardMetrics.overdueCustomersCount
           : undefined,
     },
+    { key: 'recent', label: t.navRecentEntries, icon: List },
     { key: 'settings', label: t.navSettings, icon: Settings },
   ];
 
@@ -1064,6 +1079,7 @@ export default function App() {
           ) : activeTab === 'home' ? (
             <DashboardView
               shopName={settings.shopName}
+              upiId={settings.upiId}
               language={settings.language}
               metrics={dashboardMetrics}
               customers={customers}
@@ -1090,10 +1106,12 @@ export default function App() {
               onOpenTodaysCollections={() => setTodaysCollectionsOpen(true)}
               onOpenOverdueTab={() => navigateTab('overdue')}
               onExportAllCsv={() => exportAllCustomersCsv(allSummaries, entries)}
+              onSetShopUpiId={handleOpenUpiSettings}
             />
           ) : activeTab === 'customers' ? (
             <CustomerListView
               summaries={filteredSummaries}
+              upiId={settings.upiId}
               language={settings.language}
               searchQuery={searchQuery}
               filter={customerFilter}
@@ -1107,6 +1125,7 @@ export default function App() {
               onSelectCustomer={(id) => setSelectedCustomerId(id)}
               onSendReminder={handleOpenWhatsApp}
               onExportAllCsv={() => exportAllCustomersCsv(allSummaries, entries)}
+              onSetShopUpiId={handleOpenUpiSettings}
             />
           ) : activeTab === 'overdue' ? (
             <OverdueView
@@ -1115,6 +1134,26 @@ export default function App() {
               t={t}
               onSelectCustomer={(id) => setSelectedCustomerId(id)}
               onSendReminder={handleOpenWhatsApp}
+            />
+          ) : activeTab === 'recent' ? (
+            <RecentEntriesView
+              customers={customers}
+              entries={entries}
+              language={settings.language}
+              t={t}
+              onSelectCustomer={(id) => setSelectedCustomerId(id)}
+              onEditEntry={(entry) =>
+                setEntryModalState({
+                  open: true,
+                  type: entry.type,
+                  customerId: entry.customerId,
+                  amount: entry.amount,
+                  note: entry.note,
+                  editingEntry: entry,
+                })
+              }
+              onDeleteEntry={handleRequestDeleteEntry}
+              onPreviewImage={(url) => setPreviewImageUrl(url)}
             />
           ) : (
             <SettingsView
@@ -1140,7 +1179,7 @@ export default function App() {
       </div>
 
       {/* Mobile Floating Quick Record Entry Button */}
-      {!selectedSummary && (activeTab === 'home' || activeTab === 'customers') && (
+      {!selectedSummary && (activeTab === 'home' || activeTab === 'customers' || activeTab === 'recent') && (
         <button
           type="button"
           onClick={() => openGlobalRecordModal()}
@@ -1157,7 +1196,7 @@ export default function App() {
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#13201B]/95 backdrop-blur-md border-t border-stone-200 dark:border-emerald-950 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-safe"
         aria-label="Mobile navigation"
       >
-        <div className="grid grid-cols-4 h-14 items-center">
+        <div className="grid grid-cols-5 h-14 items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = !selectedCustomerId && activeTab === item.key;

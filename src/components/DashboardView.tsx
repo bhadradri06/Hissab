@@ -23,6 +23,7 @@ import type { TranslationDict } from '../i18n/translations';
 import { formatIndianDate, formatINR, getTodayISO, sortEntriesNewestFirst } from '../utils/ledger';
 import { parseQuickEntry } from '../utils/quickEntry';
 import { formatBilingualCustomerName, getLocalizedCustomerName } from '../utils/transliterate';
+import { DemoUpiNotice } from './DemoUpiNotice';
 import { CustomerCard } from './CustomerCard';
 
 export type CustomerFilter = 'all' | 'outstanding' | 'settled' | 'overdue';
@@ -52,6 +53,7 @@ interface SpeechRecognitionInstanceLike {
 
 interface DashboardViewProps {
   shopName: string;
+  upiId: string;
   language: LanguageCode;
   metrics: DashboardMetrics;
   customers: Customer[];
@@ -81,10 +83,12 @@ interface DashboardViewProps {
   onOpenTodaysCollections: () => void;
   onOpenOverdueTab: () => void;
   onExportAllCsv: () => void;
+  onSetShopUpiId: () => void;
 }
 
 export function DashboardView({
   shopName,
+  upiId,
   language,
   metrics,
   customers,
@@ -104,6 +108,7 @@ export function DashboardView({
   onOpenTodaysCollections,
   onOpenOverdueTab,
   onExportAllCsv,
+  onSetShopUpiId,
 }: DashboardViewProps) {
   const [quickText, setQuickText] = useState('');
   const [quickHint, setQuickHint] = useState<string | null>(null);
@@ -548,6 +553,10 @@ export function DashboardView({
                 ))}
               </div>
             )}
+
+            <div className="mt-3.5">
+              <DemoUpiNotice upiId={upiId} t={t} onSetShopUpiId={onSetShopUpiId} />
+            </div>
           </section>
         </div>
 

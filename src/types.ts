@@ -87,4 +87,4 @@ export interface DashboardMetrics {
   oldestDue: CustomerSummary | null;
 }
 
-export type ActiveTab = 'home' | 'customers' | 'overdue' | 'settings';
+export type ActiveTab = 'home' | 'customers' | 'overdue' | 'recent' | 'settings';

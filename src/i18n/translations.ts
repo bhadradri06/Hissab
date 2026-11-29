@@ -25,6 +25,7 @@ export interface TranslationDict {
   navHome: string;
   navCustomers: string;
   navOverdue: string;
+  navRecentEntries: string;
   navSettings: string;
   // Dashboard KPIs
   dashboard: string;
@@ -242,6 +243,9 @@ export interface TranslationDict {
   statementTotalsLabel: string;
   scanToPayLabel: string;
   printSavePdfBtn: string;
+  demoUpiNoticeTemplate: string;
+  missingUpiNotice: string;
+  setShopUpiCta: string;
 }
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
@@ -251,6 +255,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'Home',
     navCustomers: 'Customers',
     navOverdue: 'Overdue',
+    navRecentEntries: 'Recent entries',
     navSettings: 'Settings',
     dashboard: 'Dashboard',
     todayLabel: 'Today',
@@ -451,6 +456,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'Totals',
     scanToPayLabel: 'Scan to pay',
     printSavePdfBtn: 'Print / Save PDF',
+    demoUpiNoticeTemplate: 'Reminders now ask customers to pay the demo UPI ID {upiId}, not your shop.',
+    missingUpiNotice: 'Reminders do not have your shop UPI ID yet.',
+    setShopUpiCta: "Set your shop's UPI ID",
   },
   hi: {
     appName: 'हिसाब',
@@ -458,6 +466,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'होम',
     navCustomers: 'ग्राहक',
     navOverdue: 'बकाया',
+    navRecentEntries: 'हाल की एंट्री',
     navSettings: 'सेटिंग्स',
     dashboard: 'डैशबोर्ड',
     todayLabel: 'आज',
@@ -658,6 +667,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'कुल',
     scanToPayLabel: 'भुगतान के लिए स्कैन करें',
     printSavePdfBtn: 'प्रिंट / PDF सेव करें',
+    demoUpiNoticeTemplate: 'रिमाइंडर अभी ग्राहकों से आपकी दुकान की बजाय डेमो UPI ID {upiId} पर भुगतान करने को कहते हैं।',
+    missingUpiNotice: 'रिमाइंडर के लिए अभी आपकी दुकान की UPI ID सेट नहीं है।',
+    setShopUpiCta: 'अपनी दुकान की UPI ID सेट करें',
   },
   te: {
     appName: 'హిసాబ్',
@@ -665,6 +677,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'హోమ్',
     navCustomers: 'కస్టమర్లు',
     navOverdue: 'బాకీలు',
+    navRecentEntries: 'ఇటీవలి ఎంట్రీలు',
     navSettings: 'సెట్టింగ్స్',
     dashboard: 'డాష్బోర్డ్',
     todayLabel: 'నేడు',
@@ -865,6 +878,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'మొత్తం',
     scanToPayLabel: 'చెల్లించడానికి స్కాన్ చేయండి',
     printSavePdfBtn: 'ప్రింట్ / PDF సేవ్ చేయండి',
+    demoUpiNoticeTemplate: 'రిమైండర్లు ప్రస్తుతం మీ షాప్‌కు బదులుగా డెమో UPI ID {upiId}కు చెల్లించమని కస్టమర్లను అడుగుతున్నాయి.',
+    missingUpiNotice: 'రిమైండర్ల కోసం ఇంకా మీ షాప్ UPI ID సెట్ చేయబడలేదు.',
+    setShopUpiCta: 'మీ షాప్ UPI IDని సెట్ చేయండి',
   },
   bn: {
     appName: 'হিসাব',
@@ -872,6 +888,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'হোম',
     navCustomers: 'গ্রাহক',
     navOverdue: 'বকেয়া',
+    navRecentEntries: 'সাম্প্রতিক এন্ট্রি',
     navSettings: 'সেটিংস',
     dashboard: 'ড্যাশবোর্ড',
     todayLabel: 'আজ',
@@ -1072,6 +1089,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'মোট',
     scanToPayLabel: 'পেমেন্ট করতে স্ক্যান করুন',
     printSavePdfBtn: 'প্রিন্ট / PDF সেভ',
+    demoUpiNoticeTemplate: 'রিমাইন্ডার এখন গ্রাহকদের আপনার দোকানের বদলে ডেমো UPI ID {upiId}-তে পেমেন্ট করতে বলছে।',
+    missingUpiNotice: 'রিমাইন্ডারের জন্য আপনার দোকানের UPI ID এখনো সেট করা হয়নি।',
+    setShopUpiCta: 'আপনার দোকানের UPI ID সেট করুন',
   },
   mr: {
     appName: 'हिसाब',
@@ -1079,6 +1099,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'होम',
     navCustomers: 'ग्राहक',
     navOverdue: 'थकीत',
+    navRecentEntries: 'अलीकडील नोंदी',
     navSettings: 'सेटिंग्ज',
     dashboard: 'डॅशबोर्ड',
     todayLabel: 'आज',
@@ -1279,6 +1300,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'एकूण',
     scanToPayLabel: 'पेमेंटसाठी स्कॅन करा',
     printSavePdfBtn: 'प्रिंट / PDF सेव्ह करा',
+    demoUpiNoticeTemplate: 'रिमाइंडर्स सध्या ग्राहकांना तुमच्या दुकानाऐवजी डेमो UPI ID {upiId} वर पैसे पाठवायला सांगत आहेत.',
+    missingUpiNotice: 'रिमाइंडर्ससाठी तुमच्या दुकानाचा UPI ID अद्याप सेट केलेला नाही.',
+    setShopUpiCta: 'तुमच्या दुकानाचा UPI ID सेट करा',
   },
   ta: {
     appName: 'ஹிசாப்',
@@ -1286,6 +1310,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'முகப்பு',
     navCustomers: 'வாடிக்கையாளர்',
     navOverdue: 'நிலுவை',
+    navRecentEntries: 'சமீபத்திய பதிவுகள்',
     navSettings: 'அமைப்புகள்',
     dashboard: 'டாஷ்போர்டு',
     todayLabel: 'இன்று',
@@ -1486,6 +1511,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'மொத்தம்',
     scanToPayLabel: 'செலுத்த ஸ்கேன் செய்யவும்',
     printSavePdfBtn: 'அச்சிடு / PDF சேமி',
+    demoUpiNoticeTemplate: 'நினைவூட்டல்கள் தற்போது உங்கள் கடைக்கு பதிலாக டெமோ UPI ID {upiId}-க்கு பணம் செலுத்தக் கேட்கின்றன.',
+    missingUpiNotice: 'நினைவூட்டல்களுக்கு உங்கள் கடையின் UPI ID இன்னும் அமைக்கப்படவில்லை.',
+    setShopUpiCta: 'உங்கள் கடையின் UPI ID-ஐ அமைக்கவும்',
   },
   gu: {
     appName: 'હિસાબ',
@@ -1493,6 +1521,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'હોમ',
     navCustomers: 'ગ્રાહકો',
     navOverdue: 'બાકી',
+    navRecentEntries: 'તાજેતરની એન્ટ્રી',
     navSettings: 'સેટિંગ્સ',
     dashboard: 'ડેશબોર્ડ',
     todayLabel: 'આજે',
@@ -1693,6 +1722,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'કુલ',
     scanToPayLabel: 'ચુકવણી માટે સ્કેન કરો',
     printSavePdfBtn: 'પ્રિન્ટ / PDF સેવ કરો',
+    demoUpiNoticeTemplate: 'રિમાઇન્ડર્સ હાલમાં ગ્રાહકોને તમારી દુકાનને બદલે ડેમો UPI ID {upiId} પર ચુકવણી કરવા કહે છે.',
+    missingUpiNotice: 'રિમાઇન્ડર્સ માટે હજી સુધી તમારી દુકાનનું UPI ID સેટ કરેલ નથી.',
+    setShopUpiCta: 'તમારી દુકાનનું UPI ID સેટ કરો',
   },
   kn: {
     appName: 'ಹಿಸಾಬ್',
@@ -1700,6 +1732,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'ಹೋಮ್',
     navCustomers: 'ಗ್ರಾಹಕರು',
     navOverdue: 'ಬಾಕಿ',
+    navRecentEntries: 'ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು',
     navSettings: 'ಸೆಟ್ಟಿಂಗ್ಸ್',
     dashboard: 'ಡ್ಯಾಶ್ಬೋರ್ಡ್',
     todayLabel: 'ಇಂದು',
@@ -1900,6 +1933,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'ಒಟ್ಟು',
     scanToPayLabel: 'ಪಾವತಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
     printSavePdfBtn: 'ಪ್ರಿಂಟ್ / PDF ಉಳಿಸಿ',
+    demoUpiNoticeTemplate: 'ಜ್ಞಾಪನೆಗಳು ಪ್ರಸ್ತುತ ನಿಮ್ಮ ಅಂಗಡಿಯ ಬದಲು ಡೆಮೊ UPI ID {upiId} ಗೆ ಪಾವತಿಸಲು ಗ್ರಾಹಕರನ್ನು ಕೇಳುತ್ತಿವೆ.',
+    missingUpiNotice: 'ಜ್ಞಾಪನೆಗಳಿಗಾಗಿ ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಅನ್ನು ಇನ್ನೂ ಹೊಂದಿಸಲಾಗಿಲ್ಲ.',
+    setShopUpiCta: 'ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಹೊಂದಿಸಿ',
   },
   ml: {
     appName: 'ഹിസാബ്',
@@ -1907,6 +1943,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'ഹോം',
     navCustomers: 'ഉപഭോക്താക്കൾ',
     navOverdue: 'കുടിശ്ശിക',
+    navRecentEntries: 'സമീപകാല എൻട്രികൾ',
     navSettings: 'സെറ്റിംഗ്സ്',
     dashboard: 'ഡാഷ്ബോർഡ്',
     todayLabel: 'ഇന്ന്',
@@ -2107,6 +2144,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'ആകെ',
     scanToPayLabel: 'പേയ്‌മെന്റിനായി സ്കാൻ ചെയ്യുക',
     printSavePdfBtn: 'പ്രിന്റ് / PDF സേവ്',
+    demoUpiNoticeTemplate: 'ഓർമ്മപ്പെടുത്തലുകൾ നിലവിൽ നിങ്ങളുടെ കടയ്ക്ക് പകരം ഡെമോ UPI ID {upiId}-ലേക്ക് പണമടയ്ക്കാനാണ് ഉപഭോക്താക്കളോട് ആവശ്യപ്പെടുന്നത്.',
+    missingUpiNotice: 'ഓർമ്മപ്പെടുത്തലുകൾക്കായി നിങ്ങളുടെ കടയുടെ UPI ID ഇതുവരെ സജ്ജമാക്കിയിട്ടില്ല.',
+    setShopUpiCta: 'നിങ്ങളുടെ കടയുടെ UPI ID സജ്ജമാക്കുക',
   },
   pa: {
     appName: 'ਹਿਸਾਬ',
@@ -2114,6 +2154,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'ਹੋਮ',
     navCustomers: 'ਗਾਹਕ',
     navOverdue: 'ਬਕਾਇਆ',
+    navRecentEntries: 'ਹਾਲੀਆ ਐਂਟਰੀਆਂ',
     navSettings: 'ਸੈਟਿੰਗਾਂ',
     dashboard: 'ਡੈਸ਼ਬੋਰਡ',
     todayLabel: 'ਅੱਜ',
@@ -2314,6 +2355,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'ਕੁੱਲ',
     scanToPayLabel: 'ਭੁਗਤਾਨ ਲਈ ਸਕੈਨ ਕਰੋ',
     printSavePdfBtn: 'ਪ੍ਰਿੰਟ / PDF ਸੇਵ',
+    demoUpiNoticeTemplate: 'ਰਿਮਾਈਂਡਰ ਹੁਣ ਗਾਹਕਾਂ ਨੂੰ ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਬਜਾਏ ਡੈਮੋ UPI ID {upiId} ਤੇ ਭੁਗਤਾਨ ਕਰਨ ਲਈ ਕਹਿੰਦੇ ਹਨ।',
+    missingUpiNotice: 'ਰਿਮਾਈਂਡਰਾਂ ਲਈ ਅਜੇ ਤੱਕ ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ UPI ID ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।',
+    setShopUpiCta: 'ਆਪਣੀ ਦੁਕਾਨ ਦੀ UPI ID ਸੈੱਟ ਕਰੋ',
   },
   or: {
     appName: 'ହିସାବ',
@@ -2321,6 +2365,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'ହୋମ୍',
     navCustomers: 'ଗ୍ରାହକ',
     navOverdue: 'ବାକି',
+    navRecentEntries: 'ସାମ୍ପ୍ରତିକ ଏଣ୍ଟ୍ରି',
     navSettings: 'ସେଟିଂସ୍',
     dashboard: 'ଡ୍ୟାସବୋର୍ଡ',
     todayLabel: 'ଆଜି',
@@ -2521,6 +2566,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'ମୋଟ',
     scanToPayLabel: 'ପୈଠ ପାଇଁ ସ୍କାନ କରନ୍ତୁ',
     printSavePdfBtn: 'ପ୍ରିଣ୍ଟ / PDF ସେଭ୍',
+    demoUpiNoticeTemplate: 'ରିମାଇଣ୍ଡରଗୁଡ଼ିକ ବର୍ତ୍ତମାନ ଗ୍ରାହକଙ୍କୁ ଆପଣଙ୍କ ଦୋକାନ ବଦଳରେ ଡେମୋ UPI ID {upiId} କୁ ପୈଠ କରିବାକୁ କହୁଛି।',
+    missingUpiNotice: 'ରିମାଇଣ୍ଡର ପାଇଁ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଦୋକାନର UPI ID ସେଟ୍ ହୋଇନାହିଁ।',
+    setShopUpiCta: 'ଆପଣଙ୍କ ଦୋକାନର UPI ID ସେଟ୍ କରନ୍ତୁ',
   },
   ur: {
     appName: 'حساب',
@@ -2528,6 +2576,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     navHome: 'ہوم',
     navCustomers: 'گاہک',
     navOverdue: 'بقایا',
+    navRecentEntries: 'حالیہ اندراجات',
     navSettings: 'سیٹنگز',
     dashboard: 'ڈیش بورڈ',
     todayLabel: 'آج',
@@ -2728,6 +2777,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     statementTotalsLabel: 'کل',
     scanToPayLabel: 'ادائیگی کے لیے اسکین کریں',
     printSavePdfBtn: 'پرنٹ / PDF محفوظ کریں',
+    demoUpiNoticeTemplate: 'یاد دہانیاں فی الحال صارفین سے آپ کی دکان کے بجائے ڈیمو UPI ID {upiId} پر ادائیگی کرنے کو کہہ رہی ہیں۔',
+    missingUpiNotice: 'یاد دہانیوں کے لیے ابھی تک آپ کی دکان کی UPI ID سیٹ نہیں کی گئی ہے۔',
+    setShopUpiCta: 'اپنی دکان کی UPI ID سیٹ کریں',
   },
 };
 

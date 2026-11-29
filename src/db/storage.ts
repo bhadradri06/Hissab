@@ -10,10 +10,12 @@ const SETTINGS_LS_KEY = 'hisaab_settings_v1';
 const SEEDED_LS_KEY = 'hisaab_seeded_v1';
 const FALLBACK_DATA_LS_KEY = 'hisaab_fallback_data_v1';
 
+export const DEMO_UPI_ID = 'hisaab.demo@upi';
+
 export const DEFAULT_SETTINGS: AppSettings = {
   language: 'en',
   shopName: 'Lakshmi Provision Store (fictional)',
-  upiId: '',
+  upiId: DEMO_UPI_ID,
   overdueThresholdDays: 7,
 };
 
@@ -101,7 +103,7 @@ function readSettingsFromLocalStorage(): AppSettings {
     return {
       language: isValidLanguageCode(parsed.language) ? parsed.language : 'en',
       shopName: typeof parsed.shopName === 'string' ? parsed.shopName : DEFAULT_SETTINGS.shopName,
-      upiId: typeof parsed.upiId === 'string' ? parsed.upiId : '',
+      upiId: typeof parsed.upiId === 'string' ? parsed.upiId : DEFAULT_SETTINGS.upiId,
       overdueThresholdDays:
         typeof parsed.overdueThresholdDays === 'number' && parsed.overdueThresholdDays > 0
           ? parsed.overdueThresholdDays
