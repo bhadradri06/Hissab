@@ -579,11 +579,12 @@ export default function App() {
         customers,
         entries,
         parsed,
-        false
+        true
       );
       await storageService.replaceAllData(nextCustomers, nextEntries);
       setCustomers(nextCustomers);
       setEntries(nextEntries);
+      showToast({ message: t.sampleDataLoadedToast });
     } catch {
       setStorageWarning('Could not load sample dataset.');
     }

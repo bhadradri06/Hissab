@@ -246,6 +246,13 @@ export interface TranslationDict {
   demoUpiNoticeTemplate: string;
   missingUpiNotice: string;
   setShopUpiCta: string;
+  // Load sample customer data
+  loadSampleCustomersTitle: string;
+  loadSampleCustomersHint: string;
+  loadSampleCustomersBtn: string;
+  previewSampleJsonBtn: string;
+  hideSampleJsonBtn: string;
+  sampleDataLoadedToast: string;
 }
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
@@ -459,6 +466,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'Reminders now ask customers to pay the demo UPI ID {upiId}, not your shop.',
     missingUpiNotice: 'Reminders do not have your shop UPI ID yet.',
     setShopUpiCta: "Set your shop's UPI ID",
+    loadSampleCustomersTitle: 'Load sample customer data',
+    loadSampleCustomersHint:
+      'Load the attached sample ledger (Lakshmi Provision Store — 8 customers, 38 entries) into the current shop, merge it, or open it as a separate shop.',
+    loadSampleCustomersBtn: 'Load sample customer data',
+    previewSampleJsonBtn: 'Preview sample JSON',
+    hideSampleJsonBtn: 'Hide sample JSON',
+    sampleDataLoadedToast: 'Sample customer data loaded',
   },
   hi: {
     appName: 'हिसाब',
@@ -670,6 +684,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'रिमाइंडर अभी ग्राहकों से आपकी दुकान की बजाय डेमो UPI ID {upiId} पर भुगतान करने को कहते हैं।',
     missingUpiNotice: 'रिमाइंडर के लिए अभी आपकी दुकान की UPI ID सेट नहीं है।',
     setShopUpiCta: 'अपनी दुकान की UPI ID सेट करें',
+    loadSampleCustomersTitle: 'सैंपल ग्राहक डेटा लोड करें',
+    loadSampleCustomersHint:
+      'संलग्न सैंपल खाता डेटा (Lakshmi Provision Store — 8 ग्राहक, 38 एंट्री) को मौजूदा दुकान में लोड करें, मर्ज करें या नई दुकान के रूप में खोलें।',
+    loadSampleCustomersBtn: 'सैंपल ग्राहक डेटा लोड करें',
+    previewSampleJsonBtn: 'सैंपल JSON देखें',
+    hideSampleJsonBtn: 'सैंपल JSON छिपाएं',
+    sampleDataLoadedToast: 'सैंपल ग्राहक डेटा लोड हो गया',
   },
   te: {
     appName: 'హిసాబ్',
@@ -881,6 +902,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'రిమైండర్లు ప్రస్తుతం మీ షాప్‌కు బదులుగా డెమో UPI ID {upiId}కు చెల్లించమని కస్టమర్లను అడుగుతున్నాయి.',
     missingUpiNotice: 'రిమైండర్ల కోసం ఇంకా మీ షాప్ UPI ID సెట్ చేయబడలేదు.',
     setShopUpiCta: 'మీ షాప్ UPI IDని సెట్ చేయండి',
+    loadSampleCustomersTitle: 'నమూనా కస్టమర్ డేటా లోడ్ చేయండి',
+    loadSampleCustomersHint:
+      'జతచేసిన నమూనా ఖాతా డేటాను (Lakshmi Provision Store — 8 మంది కస్టమర్లు, 38 ఎంట్రీలు) ప్రస్తుత షాప్‌లో లోడ్ చేయండి, కలపండి లేదా కొత్త షాప్‌గా తెరవండి.',
+    loadSampleCustomersBtn: 'నమూనా కస్టమర్ డేటా లోడ్ చేయండి',
+    previewSampleJsonBtn: 'నమూనా JSON చూడండి',
+    hideSampleJsonBtn: 'నమూనా JSON దాచండి',
+    sampleDataLoadedToast: 'నమూనా కస్టమర్ డేటా లోడ్ చేయబడింది',
   },
   bn: {
     appName: 'হিসাব',
@@ -1092,6 +1120,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'রিমাইন্ডার এখন গ্রাহকদের আপনার দোকানের বদলে ডেমো UPI ID {upiId}-তে পেমেন্ট করতে বলছে।',
     missingUpiNotice: 'রিমাইন্ডারের জন্য আপনার দোকানের UPI ID এখনো সেট করা হয়নি।',
     setShopUpiCta: 'আপনার দোকানের UPI ID সেট করুন',
+    loadSampleCustomersTitle: 'নমুনা গ্রাহক ডেটা লোড করুন',
+    loadSampleCustomersHint:
+      'সংযুক্ত নমুনা খাতা ডেটা (Lakshmi Provision Store — ৮ জন গ্রাহক, ৩৮টি এন্ট্রি) বর্তমান দোকানে লোড করুন, মার্জ করুন বা নতুন দোকান হিসেবে খুলুন।',
+    loadSampleCustomersBtn: 'নমুনা গ্রাহক ডেটা লোড করুন',
+    previewSampleJsonBtn: 'নমুনা JSON দেখুন',
+    hideSampleJsonBtn: 'নমুনা JSON লুকান',
+    sampleDataLoadedToast: 'নমুনা গ্রাহক ডেটা লোড হয়েছে',
   },
   mr: {
     appName: 'हिसाब',
@@ -1303,6 +1338,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'रिमाइंडर्स सध्या ग्राहकांना तुमच्या दुकानाऐवजी डेमो UPI ID {upiId} वर पैसे पाठवायला सांगत आहेत.',
     missingUpiNotice: 'रिमाइंडर्ससाठी तुमच्या दुकानाचा UPI ID अद्याप सेट केलेला नाही.',
     setShopUpiCta: 'तुमच्या दुकानाचा UPI ID सेट करा',
+    loadSampleCustomersTitle: 'नमुना ग्राहक डेटा लोड करा',
+    loadSampleCustomersHint:
+      'जोडलेला नमुना खाते डेटा (Lakshmi Provision Store — ८ ग्राहक, ३८ नोंदी) सध्याच्या दुकानात लोड करा, मर्ज करा किंवा नवीन दुकान म्हणून उघडा.',
+    loadSampleCustomersBtn: 'नमुना ग्राहक डेटा लोड करा',
+    previewSampleJsonBtn: 'नमुना JSON पहा',
+    hideSampleJsonBtn: 'नमुना JSON लपवा',
+    sampleDataLoadedToast: 'नमुना ग्राहक डेटा लोड झाला',
   },
   ta: {
     appName: 'ஹிசாப்',
@@ -1514,6 +1556,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'நினைவூட்டல்கள் தற்போது உங்கள் கடைக்கு பதிலாக டெமோ UPI ID {upiId}-க்கு பணம் செலுத்தக் கேட்கின்றன.',
     missingUpiNotice: 'நினைவூட்டல்களுக்கு உங்கள் கடையின் UPI ID இன்னும் அமைக்கப்படவில்லை.',
     setShopUpiCta: 'உங்கள் கடையின் UPI ID-ஐ அமைக்கவும்',
+    loadSampleCustomersTitle: 'மாதிரி வாடிக்கையாளர் தரவை ஏற்றவும்',
+    loadSampleCustomersHint:
+      'இணைக்கப்பட்ட மாதிரி கணக்கு தரவை (Lakshmi Provision Store — 8 வாடிக்கையாளர்கள், 38 பதிவுகள்) தற்போதைய கடையில் ஏற்றவும், இணைக்கவும் அல்லது புதிய கடையாகத் திறக்கவும்.',
+    loadSampleCustomersBtn: 'மாதிரி வாடிக்கையாளர் தரவை ஏற்றவும்',
+    previewSampleJsonBtn: 'மாதிரி JSON பார்க்கவும்',
+    hideSampleJsonBtn: 'மாதிரி JSON மறைக்கவும்',
+    sampleDataLoadedToast: 'மாதிரி வாடிக்கையாளர் தரவு ஏற்றப்பட்டது',
   },
   gu: {
     appName: 'હિસાબ',
@@ -1725,6 +1774,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'રિમાઇન્ડર્સ હાલમાં ગ્રાહકોને તમારી દુકાનને બદલે ડેમો UPI ID {upiId} પર ચુકવણી કરવા કહે છે.',
     missingUpiNotice: 'રિમાઇન્ડર્સ માટે હજી સુધી તમારી દુકાનનું UPI ID સેટ કરેલ નથી.',
     setShopUpiCta: 'તમારી દુકાનનું UPI ID સેટ કરો',
+    loadSampleCustomersTitle: 'નમૂના ગ્રાહક ડેટા લોડ કરો',
+    loadSampleCustomersHint:
+      'જોડાયેલ નમૂના ખાતા ડેટા (Lakshmi Provision Store — 8 ગ્રાહકો, 38 એન્ટ્રી) હાલની દુકાનમાં લોડ કરો, મર્જ કરો અથવા નવી દુકાન તરીકે ખોલો.',
+    loadSampleCustomersBtn: 'નમૂના ગ્રાહક ડેટા લોડ કરો',
+    previewSampleJsonBtn: 'નમૂના JSON જુઓ',
+    hideSampleJsonBtn: 'નમૂના JSON છુપાવો',
+    sampleDataLoadedToast: 'નમૂના ગ્રાહક ડેટા લોડ થયો',
   },
   kn: {
     appName: 'ಹಿಸಾಬ್',
@@ -1936,6 +1992,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'ಜ್ಞಾಪನೆಗಳು ಪ್ರಸ್ತುತ ನಿಮ್ಮ ಅಂಗಡಿಯ ಬದಲು ಡೆಮೊ UPI ID {upiId} ಗೆ ಪಾವತಿಸಲು ಗ್ರಾಹಕರನ್ನು ಕೇಳುತ್ತಿವೆ.',
     missingUpiNotice: 'ಜ್ಞಾಪನೆಗಳಿಗಾಗಿ ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಅನ್ನು ಇನ್ನೂ ಹೊಂದಿಸಲಾಗಿಲ್ಲ.',
     setShopUpiCta: 'ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಹೊಂದಿಸಿ',
+    loadSampleCustomersTitle: 'ಮಾದರಿ ಗ್ರಾಹಕ ಡೇಟಾ ಲೋಡ್ ಮಾಡಿ',
+    loadSampleCustomersHint:
+      'ಲಗತ್ತಿಸಲಾದ ಮಾದರಿ ಖಾತೆ ಡೇಟಾವನ್ನು (Lakshmi Provision Store — 8 ಗ್ರಾಹಕರು, 38 ನಮೂದುಗಳು) ಪ್ರಸ್ತುತ ಅಂಗಡಿಯಲ್ಲಿ ಲೋಡ್ ಮಾಡಿ, ವಿಲೀನಗೊಳಿಸಿ ಅಥವಾ ಹೊಸ ಅಂಗಡಿಯಾಗಿ ತೆರೆಯಿರಿ.',
+    loadSampleCustomersBtn: 'ಮಾದರಿ ಗ್ರಾಹಕ ಡೇಟಾ ಲೋಡ್ ಮಾಡಿ',
+    previewSampleJsonBtn: 'ಮಾದರಿ JSON ವೀಕ್ಷಿಸಿ',
+    hideSampleJsonBtn: 'ಮಾದರಿ JSON ಮರೆಮಾಡಿ',
+    sampleDataLoadedToast: 'ಮಾದರಿ ಗ್ರಾಹಕ ಡೇಟಾ ಲೋಡ್ ಆಗಿದೆ',
   },
   ml: {
     appName: 'ഹിസാബ്',
@@ -2147,6 +2210,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'ഓർമ്മപ്പെടുത്തലുകൾ നിലവിൽ നിങ്ങളുടെ കടയ്ക്ക് പകരം ഡെമോ UPI ID {upiId}-ലേക്ക് പണമടയ്ക്കാനാണ് ഉപഭോക്താക്കളോട് ആവശ്യപ്പെടുന്നത്.',
     missingUpiNotice: 'ഓർമ്മപ്പെടുത്തലുകൾക്കായി നിങ്ങളുടെ കടയുടെ UPI ID ഇതുവരെ സജ്ജമാക്കിയിട്ടില്ല.',
     setShopUpiCta: 'നിങ്ങളുടെ കടയുടെ UPI ID സജ്ജമാക്കുക',
+    loadSampleCustomersTitle: 'സാമ്പിൾ ഉപഭോക്തൃ ഡാറ്റ ലോഡ് ചെയ്യുക',
+    loadSampleCustomersHint:
+      'അറ്റാച്ച് ചെയ്ത സാമ്പിൾ അക്കൗണ്ട് ഡാറ്റ (Lakshmi Provision Store — 8 ഉപഭോക്താക്കൾ, 38 എൻട്രികൾ) നിലവിലെ കടയിൽ ലോഡ് ചെയ്യുക, ലയിപ്പിക്കുക അല്ലെങ്കിൽ പുതിയ കടയായി തുറക്കുക.',
+    loadSampleCustomersBtn: 'സാമ്പിൾ ഉപഭോക്തൃ ഡാറ്റ ലോഡ് ചെയ്യുക',
+    previewSampleJsonBtn: 'സാമ്പിൾ JSON കാണുക',
+    hideSampleJsonBtn: 'സാമ്പിൾ JSON മറയ്ക്കുക',
+    sampleDataLoadedToast: 'സാമ്പിൾ ഉപഭോക്തൃ ഡാറ്റ ലോഡ് ചെയ്തു',
   },
   pa: {
     appName: 'ਹਿਸਾਬ',
@@ -2358,6 +2428,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'ਰਿਮਾਈਂਡਰ ਹੁਣ ਗਾਹਕਾਂ ਨੂੰ ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਬਜਾਏ ਡੈਮੋ UPI ID {upiId} ਤੇ ਭੁਗਤਾਨ ਕਰਨ ਲਈ ਕਹਿੰਦੇ ਹਨ।',
     missingUpiNotice: 'ਰਿਮਾਈਂਡਰਾਂ ਲਈ ਅਜੇ ਤੱਕ ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ UPI ID ਸੈੱਟ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ।',
     setShopUpiCta: 'ਆਪਣੀ ਦੁਕਾਨ ਦੀ UPI ID ਸੈੱਟ ਕਰੋ',
+    loadSampleCustomersTitle: 'ਨਮੂਨਾ ਗਾਹਕ ਡੇਟਾ ਲੋਡ ਕਰੋ',
+    loadSampleCustomersHint:
+      'ਨੱਥੀ ਕੀਤਾ ਨਮੂਨਾ ਖਾਤਾ ਡੇਟਾ (Lakshmi Provision Store — 8 ਗਾਹਕ, 38 ਐਂਟਰੀਆਂ) ਮੌਜੂਦਾ ਦੁਕਾਨ ਵਿੱਚ ਲੋਡ ਕਰੋ, ਮਰਜ ਕਰੋ ਜਾਂ ਨਵੀਂ ਦੁਕਾਨ ਵਜੋਂ ਖੋਲ੍ਹੋ।',
+    loadSampleCustomersBtn: 'ਨਮੂਨਾ ਗਾਹਕ ਡੇਟਾ ਲੋਡ ਕਰੋ',
+    previewSampleJsonBtn: 'ਨਮੂਨਾ JSON ਦੇਖੋ',
+    hideSampleJsonBtn: 'ਨਮੂਨਾ JSON ਲੁਕਾਓ',
+    sampleDataLoadedToast: 'ਨਮੂਨਾ ਗਾਹਕ ਡੇਟਾ ਲੋਡ ਹੋ ਗਿਆ',
   },
   or: {
     appName: 'ହିସାବ',
@@ -2569,6 +2646,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'ରିମାଇଣ୍ଡରଗୁଡ଼ିକ ବର୍ତ୍ତମାନ ଗ୍ରାହକଙ୍କୁ ଆପଣଙ୍କ ଦୋକାନ ବଦଳରେ ଡେମୋ UPI ID {upiId} କୁ ପୈଠ କରିବାକୁ କହୁଛି।',
     missingUpiNotice: 'ରିମାଇଣ୍ଡର ପାଇଁ ଏପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଦୋକାନର UPI ID ସେଟ୍ ହୋଇନାହିଁ।',
     setShopUpiCta: 'ଆପଣଙ୍କ ଦୋକାନର UPI ID ସେଟ୍ କରନ୍ତୁ',
+    loadSampleCustomersTitle: 'ନମୁନା ଗ୍ରାହକ ଡାଟା ଲୋଡ୍ କରନ୍ତୁ',
+    loadSampleCustomersHint:
+      'ସଂଲଗ୍ନ ନମୁନା ଖାତା ଡାଟା (Lakshmi Provision Store — 8 ଗ୍ରାହକ, 38 ଏଣ୍ଟ୍ରି) ବର୍ତ୍ତମାନ ଦୋକାନରେ ଲୋಡ್ କରନ୍ତୁ, ମିଶ୍ରଣ କରନ୍ତୁ କିମ୍ବା ନୂଆ ଦୋକାନ ଭାବରେ ଖୋଲନ୍ତୁ।',
+    loadSampleCustomersBtn: 'ନମୁନା ଗ୍ରାହକ ଡାଟା ଲୋಡ್ କରନ୍ତୁ',
+    previewSampleJsonBtn: 'ନମୁନା JSON ଦେଖନ୍ତୁ',
+    hideSampleJsonBtn: 'ନମୁନା JSON ଲୁଚାନ୍ତୁ',
+    sampleDataLoadedToast: 'ନମୁନା ଗ୍ରାହକ ଡାଟା ଲୋଡ୍ ହୋଇଛି',
   },
   ur: {
     appName: 'حساب',
@@ -2780,6 +2864,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDict> = {
     demoUpiNoticeTemplate: 'یاد دہانیاں فی الحال صارفین سے آپ کی دکان کے بجائے ڈیمو UPI ID {upiId} پر ادائیگی کرنے کو کہہ رہی ہیں۔',
     missingUpiNotice: 'یاد دہانیوں کے لیے ابھی تک آپ کی دکان کی UPI ID سیٹ نہیں کی گئی ہے۔',
     setShopUpiCta: 'اپنی دکان کی UPI ID سیٹ کریں',
+    loadSampleCustomersTitle: 'نمونہ کسٹمر ڈیٹا لوڈ کریں',
+    loadSampleCustomersHint:
+      'منسلک نمونہ کھاتہ ڈیٹا (Lakshmi Provision Store — 8 گاہک، 38 اندراجات) موجودہ دکان میں لوڈ کریں، ضم کریں یا نئی دکان کے طور پر کھولیں۔',
+    loadSampleCustomersBtn: 'نمونہ کسٹمر ڈیٹا لوڈ کریں',
+    previewSampleJsonBtn: 'نمونہ JSON دیکھیں',
+    hideSampleJsonBtn: 'نمونہ JSON چھپائیں',
+    sampleDataLoadedToast: 'نمونہ کسٹمر ڈیٹا لوڈ ہو گیا',
   },
 };
 

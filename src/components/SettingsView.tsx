@@ -20,9 +20,12 @@ import { exportAllCustomersCsv, exportOutstandingCustomersCsv } from '../utils/c
 import { formatINR, getTodayISO } from '../utils/ledger';
 import {
   buildExportBackupJson,
+  validateAndParseImportJson,
   validateAndParseShopText,
   type ImportValidationResult,
 } from '../utils/importJson';
+
+const ATTACHED_SAMPLE_JSON_URL = '/assets/aistudio/sample-data_633eb33f.json';
 
 interface SettingsViewProps {
   settings: AppSettings;
@@ -75,10 +78,44 @@ export function SettingsView({
   const [importSuccessMsg, setImportSuccessMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [sampleJsonText, setSampleJsonText] = useState<string>('');
+  const [samplePreview, setSamplePreview] = useState<ImportValidationResult | null>(null);
+  const [sampleMergeDuplicates, setSampleMergeDuplicates] = useState(true);
+  const [showSampleJson, setShowSampleJson] = useState(false);
+  const [sampleSuccessMsg, setSampleSuccessMsg] = useState<string | null>(null);
+
   useEffect(() => {
     setShopName(settings.shopName);
     setUpiId(settings.upiId);
   }, [settings]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(ATTACHED_SAMPLE_JSON_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load sample JSON');
+        return res.text();
+      })
+      .then((text) => {
+        if (!active) return;
+        setSampleJsonText(text);
+        setSamplePreview(validateAndParseImportJson(text, customers));
+      })
+      .catch(() => {
+        if (!active) return;
+        setSamplePreview({
+          valid: false,
+          customers: [],
+          totalValidEntries: 0,
+          duplicateCount: 0,
+          errors: ['Unable to load attached sample customer data file.'],
+          warnings: [],
+        });
+      });
+    return () => {
+      active = false;
+    };
+  }, [customers]);
 
   const handleLanguageSelect = async (lang: LanguageCode) => {
     await onSaveSettings({ ...settings, language: lang });
@@ -177,9 +214,12 @@ export function SettingsView({
   const handleLoadSampleIntoEditor = async () => {
     setImportSuccessMsg(null);
     try {
-      const res = await fetch('/assets/aistudio/sample-data_633eb33f.json');
-      if (!res.ok) throw new Error('Failed to fetch sample file');
-      const text = await res.text();
+      const text =
+        sampleJsonText ||
+        (await fetch(ATTACHED_SAMPLE_JSON_URL).then((res) => {
+          if (!res.ok) throw new Error('Failed to fetch sample file');
+          return res.text();
+        }));
       setShopText(text);
       runParse(text);
     } catch {
@@ -192,6 +232,32 @@ export function SettingsView({
         warnings: [],
       });
     }
+  };
+
+  const handleLoadSampleCustomersReplace = () => {
+    setSampleSuccessMsg(null);
+    if (!samplePreview || !samplePreview.valid) return;
+    onRequestReplaceShop(samplePreview, () => {
+      setSampleSuccessMsg(
+        `${t.sampleDataLoadedToast}: ${samplePreview.shopName || settings.shopName}`
+      );
+    });
+  };
+
+  const handleMergeSampleCustomers = async () => {
+    setSampleSuccessMsg(null);
+    if (!samplePreview || !samplePreview.valid) return;
+    await onImportConfirmed(samplePreview, sampleMergeDuplicates);
+    setSampleSuccessMsg(t.sampleDataLoadedToast);
+  };
+
+  const handleImportSampleAsNewShop = async () => {
+    setSampleSuccessMsg(null);
+    if (!samplePreview || !samplePreview.valid) return;
+    await onImportAsNewShop(samplePreview);
+    setSampleSuccessMsg(
+      `${t.shopImportedNewToast}: ${samplePreview.shopName || 'Lakshmi Provision Store'}`
+    );
   };
 
   return (
@@ -472,8 +538,8 @@ export function SettingsView({
           </button>
 
           <a
-            href="/sample-hisaab-import.json"
-            download="sample-hisaab-import.json"
+            href={ATTACHED_SAMPLE_JSON_URL}
+            download="sample-data.json"
             className="min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent hover:bg-stone-100 dark:hover:bg-emerald-950 text-xs font-medium text-stone-600 dark:text-stone-300 inline-flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" />
@@ -583,6 +649,158 @@ export function SettingsView({
                 </button>
               </div>
             )}
+          </div>
+        )}
+      </section>
+
+      {/* Load Sample Customer Data (Modeled on Load a shop, powered by attached JSON) */}
+      <section className="bg-white dark:bg-[#13201B] rounded-2xl border border-stone-200/90 dark:border-emerald-950 p-4 sm:p-5 space-y-3.5">
+        <div>
+          <h2 className="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100">
+            {t.loadSampleCustomersTitle}
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+            {t.loadSampleCustomersHint}
+          </p>
+        </div>
+
+        {samplePreview && (
+          <div className="rounded-2xl border border-stone-200 dark:border-emerald-800 bg-stone-50 dark:bg-[#0B1411] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                {t.importPreviewTitle}
+                {samplePreview.shopName ? ` · ${samplePreview.shopName}` : ''}
+              </h3>
+              {sampleJsonText && (
+                <button
+                  type="button"
+                  onClick={() => setShowSampleJson((prev) => !prev)}
+                  className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                >
+                  {showSampleJson ? t.hideSampleJsonBtn : t.previewSampleJsonBtn}
+                </button>
+              )}
+            </div>
+
+            {samplePreview.errors.length > 0 && (
+              <div className="rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 p-3 space-y-1">
+                {samplePreview.errors.map((err, i) => (
+                  <p key={i} className="text-xs text-red-700 dark:text-red-300">
+                    • {err}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {samplePreview.customers.length > 0 && (
+              <div className="grid grid-cols-3 gap-2 text-center bg-white dark:bg-[#13201B] rounded-xl border border-stone-200 dark:border-emerald-900 p-2.5">
+                <div>
+                  <div className="text-[11px] text-stone-500 dark:text-stone-400">
+                    {t.importCustomersFound}
+                  </div>
+                  <div className="text-base font-bold font-num text-stone-900 dark:text-stone-100">
+                    {samplePreview.customers.length}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-stone-500 dark:text-stone-400">
+                    {t.importEntriesFound}
+                  </div>
+                  <div className="text-base font-bold font-num text-stone-900 dark:text-stone-100">
+                    {samplePreview.totalValidEntries}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] text-stone-500 dark:text-stone-400">
+                    {t.importDuplicatesFound}
+                  </div>
+                  <div className="text-base font-bold font-num text-amber-700 dark:text-amber-400">
+                    {samplePreview.duplicateCount}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {samplePreview.valid && samplePreview.duplicateCount > 0 && (
+              <div className="space-y-2 text-xs text-stone-700 dark:text-stone-300">
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sample-dup-mode"
+                    checked={!sampleMergeDuplicates}
+                    onChange={() => setSampleMergeDuplicates(false)}
+                    className="mt-0.5"
+                  />
+                  <span>{t.importModeSkip}</span>
+                </label>
+                <label className="flex items-start gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="sample-dup-mode"
+                    checked={sampleMergeDuplicates}
+                    onChange={() => setSampleMergeDuplicates(true)}
+                    className="mt-0.5"
+                  />
+                  <span>{t.importModeMerge}</span>
+                </label>
+              </div>
+            )}
+
+            {showSampleJson && sampleJsonText && (
+              <textarea
+                readOnly
+                rows={6}
+                value={sampleJsonText}
+                aria-label={t.previewSampleJsonBtn}
+                className="w-full rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#13201B] px-3.5 py-2.5 font-mono text-xs text-stone-800 dark:text-stone-200 focus:outline-none"
+              />
+            )}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handleLoadSampleCustomersReplace}
+            disabled={!samplePreview?.valid}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-700 disabled:opacity-50 text-sm font-semibold text-white inline-flex items-center gap-2 transition-colors"
+          >
+            <Database className="w-4 h-4" />
+            <span>{t.loadSampleCustomersBtn}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleMergeSampleCustomers()}
+            disabled={!samplePreview?.valid}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-sm font-semibold text-white inline-flex items-center gap-2 transition-colors"
+          >
+            <span>{t.mergeIntoCurrentBtn}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleImportSampleAsNewShop()}
+            disabled={!samplePreview?.valid}
+            className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] hover:bg-stone-50 dark:hover:bg-emerald-950 disabled:opacity-50 text-sm font-semibold text-stone-900 dark:text-stone-100 inline-flex items-center gap-2 transition-colors"
+          >
+            <FolderPlus className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <span>{t.importAsNewShopBtn}</span>
+          </button>
+
+          <a
+            href={ATTACHED_SAMPLE_JSON_URL}
+            download="sample-data.json"
+            className="min-h-[44px] px-3.5 py-2 rounded-xl border border-transparent hover:bg-stone-100 dark:hover:bg-emerald-950 text-xs font-medium text-stone-600 dark:text-stone-300 inline-flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{t.downloadSampleJson}</span>
+          </a>
+        </div>
+
+        {sampleSuccessMsg && (
+          <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3.5 py-2.5 text-sm font-medium text-emerald-800 dark:text-emerald-200">
+            {sampleSuccessMsg}
           </div>
         )}
       </section>
