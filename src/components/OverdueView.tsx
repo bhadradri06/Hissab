@@ -2,47 +2,49 @@ import { useState } from 'react';
 import { CheckCircle2, Clock, MessageCircle } from 'lucide-react';
 import type { CustomerSummary, LanguageCode } from '../types';
 import type { TranslationDict } from '../i18n/translations';
-import { formatIndianDate, formatINR, getTodayISO } from '../utils/ledger';
+import { compareSummariesByOverdue, formatIndianDate, formatINR, getTodayISO } from '../utils/ledger';
 import { getLocalizedCustomerName } from '../utils/transliterate';
+import { buildCustomerReminderHref } from '../utils/whatsapp';
 
 type OverdueDaysFilter = 0 | 7 | 15 | 30 | 60;
 
 interface OverdueViewProps {
   summaries: CustomerSummary[];
+  shopName: string;
+  upiId: string;
   language: LanguageCode;
   t: TranslationDict;
   onSelectCustomer: (customerId: string) => void;
-  onSendReminder: (summary: CustomerSummary) => void;
 }
 
 export function OverdueView({
   summaries,
+  shopName,
+  upiId,
   language,
   t,
   onSelectCustomer,
-  onSendReminder,
 }: OverdueViewProps) {
   const [minDays, setMinDays] = useState<OverdueDaysFilter>(7);
 
   // Strict business rule: Never classify zero or negative balances as overdue
-  const dueCustomers = summaries
+  const allDueCustomers = summaries
     .filter((s) => s.balance > 0)
-    .filter((s) => {
-      if (minDays === 0) return true;
-      return (s.daysSinceLastPayment ?? 0) >= minDays;
-    })
-    .sort((a, b) => {
-      const daysDiff = (b.daysSinceLastPayment ?? 0) - (a.daysSinceLastPayment ?? 0);
-      if (daysDiff !== 0) return daysDiff;
-      return b.balance - a.balance;
-    });
+    .sort(compareSummariesByOverdue);
 
-  const filters: Array<{ days: OverdueDaysFilter; label: string }> = [
-    { days: 0, label: t.allDue },
-    { days: 7, label: t.days7Plus },
-    { days: 15, label: t.days15Plus },
-    { days: 30, label: t.days30Plus },
-    { days: 60, label: t.days60Plus },
+  const matchesMinDays = (s: (typeof allDueCustomers)[number], daysThreshold: OverdueDaysFilter) => {
+    if (daysThreshold === 0) return true;
+    return s.daysSinceLastPayment !== null && s.daysSinceLastPayment >= daysThreshold;
+  };
+
+  const dueCustomers = allDueCustomers.filter((s) => matchesMinDays(s, minDays));
+
+  const filters: Array<{ days: OverdueDaysFilter; label: string; count: number }> = [
+    { days: 0, label: t.allDue, count: allDueCustomers.length },
+    { days: 7, label: t.days7Plus, count: allDueCustomers.filter((s) => matchesMinDays(s, 7)).length },
+    { days: 15, label: t.days15Plus, count: allDueCustomers.filter((s) => matchesMinDays(s, 15)).length },
+    { days: 30, label: t.days30Plus, count: allDueCustomers.filter((s) => matchesMinDays(s, 30)).length },
+    { days: 60, label: t.days60Plus, count: allDueCustomers.filter((s) => matchesMinDays(s, 60)).length },
   ];
 
   return (
@@ -57,22 +59,37 @@ export function OverdueView({
         </span>
       </div>
 
-      {/* Days Filter Bar */}
-      <div className="flex items-center gap-1 p-1 bg-stone-200/80 dark:bg-[#13201B] border border-transparent dark:border-emerald-950 rounded-xl overflow-x-auto">
+      {/* Days Filter Bar (wraps cleanly with zero horizontal overflow/clipping) */}
+      <div
+        role="tablist"
+        aria-label={t.overdueTitle}
+        className="flex flex-wrap items-stretch gap-1.5 p-1.5 bg-stone-200/80 dark:bg-[#13201B] border border-transparent dark:border-emerald-950 rounded-xl"
+      >
         {filters.map((f) => {
           const active = minDays === f.days;
           return (
             <button
               key={f.days}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setMinDays(f.days)}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              className={`flex-1 min-w-[calc(33.33%-4px)] sm:min-w-0 min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap inline-flex items-center justify-center gap-1 transition-colors ${
                 active
                   ? 'bg-white dark:bg-emerald-800 text-stone-900 dark:text-white shadow-xs'
                   : 'text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
               }`}
             >
-              {f.label}
+              <span>{f.label}</span>
+              <span
+                className={`font-num text-[11px] ${
+                  active
+                    ? 'text-emerald-700 dark:text-emerald-200'
+                    : 'text-stone-500 dark:text-stone-500'
+                }`}
+              >
+                ({f.count})
+              </span>
             </button>
           );
         })}
@@ -144,14 +161,16 @@ export function OverdueView({
                   </div>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onSendReminder(s)}
+                <a
+                  href={buildCustomerReminderHref(s.customer, s.balance, { shopName, upiId })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.sendReminder} - ${s.customer.name}`}
                   className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-sm font-semibold text-white inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.sendReminder}</span>
-                </button>
+                </a>
               </div>
             );
           })}

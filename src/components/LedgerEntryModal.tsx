@@ -23,7 +23,7 @@ import {
 } from '../utils/ledger';
 import { processScreenshotFile } from '../utils/image';
 import { formatBilingualCustomerName } from '../utils/transliterate';
-import { buildUpiPaymentLink } from '../utils/whatsapp';
+import { buildCustomerReminderHref, buildUpiPaymentLink } from '../utils/whatsapp';
 
 interface LedgerEntryModalProps {
   open: boolean;
@@ -47,7 +47,6 @@ interface LedgerEntryModalProps {
     screenshotDataUrl?: string;
   }) => Promise<void> | void;
   onSaveUpiId?: (upiId: string) => Promise<void> | void;
-  onSendReminder?: (summary: CustomerSummary) => void;
   onSelectCustomerForStatement?: (customerId: string) => void;
   onClose: () => void;
   onPreviewImage: (dataUrl: string) => void;
@@ -74,7 +73,6 @@ export function LedgerEntryModal({
   t,
   onSave,
   onSaveUpiId,
-  onSendReminder,
   onSelectCustomerForStatement,
   onClose,
   onPreviewImage,
@@ -500,20 +498,27 @@ export function LedgerEntryModal({
           {entryType === 'payment' && activeSummary && (
             <div className="rounded-2xl bg-[#0E5C45] dark:bg-[#0D3D2E] p-3 space-y-3">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (onSendReminder) {
-                      onClose();
-                      onSendReminder(activeSummary);
-                    }
-                  }}
-                  disabled={!onSendReminder || activeBalance <= 0}
-                  className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-[#0F7A3F] hover:bg-[#138c49] border border-emerald-400/25 disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{t.sendReminder}</span>
-                </button>
+                {activeBalance > 0 ? (
+                  <a
+                    href={buildCustomerReminderHref(activeSummary.customer, activeBalance, settings)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.sendReminder} - ${activeSummary.customer.name}`}
+                    className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-[#0F7A3F] hover:bg-[#138c49] border border-emerald-400/25 text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{t.sendReminder}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-[#0F7A3F] border border-emerald-400/25 opacity-45 cursor-not-allowed text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{t.sendReminder}</span>
+                  </button>
+                )}
 
                 {upiLink && qrAmount > 0 ? (
                   <a

@@ -34,6 +34,7 @@ import {
 } from './db/shops';
 import { SUPPORTED_LANGUAGES, TRANSLATIONS } from './i18n/translations';
 import {
+  compareSummariesByOverdue,
   computeAllSummaries,
   computeDashboardMetrics,
   formatINR,
@@ -52,12 +53,12 @@ import { OverdueView } from './components/OverdueView';
 import { SettingsView } from './components/SettingsView';
 import { CustomerModal } from './components/CustomerModal';
 import { LedgerEntryModal } from './components/LedgerEntryModal';
-import { WhatsAppModal } from './components/WhatsAppModal';
 import { ConfirmModal } from './components/ConfirmModal';
 import { ScreenshotModal } from './components/ScreenshotModal';
 import { TodaysCollectionsModal } from './components/TodaysCollectionsModal';
 import { AccountStatementModal } from './components/AccountStatementModal';
 import { RecentEntriesView } from './components/RecentEntriesView';
+import { buildCustomerReminderHref } from './utils/whatsapp';
 
 function makeId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -178,11 +179,6 @@ export default function App() {
     note: '',
     editingEntry: null,
   });
-
-  const [whatsappTarget, setWhatsappTarget] = useState<{
-    customer: Customer;
-    balance: number;
-  } | null>(null);
 
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const [todaysCollectionsOpen, setTodaysCollectionsOpen] = useState(false);
@@ -335,6 +331,11 @@ export default function App() {
     [customers, entries, settings.overdueThresholdDays]
   );
 
+  const overdueOrderedCustomers = useMemo(
+    () => allSummaries.map((s) => s.customer),
+    [allSummaries]
+  );
+
   const dashboardMetrics = useMemo(
     () => computeDashboardMetrics(allSummaries, entries),
     [allSummaries, entries]
@@ -342,10 +343,7 @@ export default function App() {
 
   const filteredSummaries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const sorted = [...allSummaries].sort((a, b) => {
-      if (b.balance !== a.balance) return b.balance - a.balance;
-      return a.customer.name.localeCompare(b.customer.name);
-    });
+    const sorted = [...allSummaries].sort(compareSummariesByOverdue);
 
     return sorted.filter((s) => {
       if (q) {
@@ -818,13 +816,6 @@ export default function App() {
     }, 80);
   };
 
-  const handleOpenWhatsApp = (summary: CustomerSummary) => {
-    setWhatsappTarget({
-      customer: summary.customer,
-      balance: summary.balance,
-    });
-  };
-
   const openGlobalRecordModal = (prefill?: {
     customerId?: string | null;
     type?: EntryType;
@@ -839,7 +830,7 @@ export default function App() {
     setEntryModalState({
       open: true,
       type: prefill?.type ?? 'credit',
-      customerId: prefill?.customerId ?? customers[0].id,
+      customerId: prefill?.customerId ?? overdueOrderedCustomers[0]?.id ?? customers[0].id,
       amount: prefill?.amount ?? null,
       note: prefill?.note ?? '',
       editingEntry: null,
@@ -1068,7 +1059,6 @@ export default function App() {
                 })
               }
               onDeleteEntry={handleRequestDeleteEntry}
-              onSendReminder={() => handleOpenWhatsApp(selectedSummary)}
               onSaveUpiId={(upiId) => handleSaveSettings({ ...settings, upiId })}
               onExportCsv={() =>
                 exportCustomerLedgerCsv(selectedSummary, selectedCustomerEntries)
@@ -1097,7 +1087,6 @@ export default function App() {
               onOpenRecordEntry={openGlobalRecordModal}
               onQuickSaveEntry={handleQuickSaveEntry}
               onSelectCustomer={(id) => setSelectedCustomerId(id)}
-              onSendReminder={handleOpenWhatsApp}
               onOpenCustomersTab={(nextFilter = 'all') => {
                 setCustomerFilter(nextFilter);
                 setSearchQuery('');
@@ -1111,6 +1100,7 @@ export default function App() {
           ) : activeTab === 'customers' ? (
             <CustomerListView
               summaries={filteredSummaries}
+              shopName={settings.shopName}
               upiId={settings.upiId}
               language={settings.language}
               searchQuery={searchQuery}
@@ -1123,17 +1113,17 @@ export default function App() {
                 setCustomerModalOpen(true);
               }}
               onSelectCustomer={(id) => setSelectedCustomerId(id)}
-              onSendReminder={handleOpenWhatsApp}
               onExportAllCsv={() => exportAllCustomersCsv(allSummaries, entries)}
               onSetShopUpiId={handleOpenUpiSettings}
             />
           ) : activeTab === 'overdue' ? (
             <OverdueView
               summaries={allSummaries}
+              shopName={settings.shopName}
+              upiId={settings.upiId}
               language={settings.language}
               t={t}
               onSelectCustomer={(id) => setSelectedCustomerId(id)}
-              onSendReminder={handleOpenWhatsApp}
             />
           ) : activeTab === 'recent' ? (
             <RecentEntriesView
@@ -1251,21 +1241,27 @@ export default function App() {
         >
           <span className="text-xs sm:text-sm font-medium truncate">{toast.message}</span>
           <div className="flex items-center gap-2 shrink-0">
-            {toast.receiptCustomerId && (
-              <button
-                type="button"
-                onClick={() => {
-                  const summary = allSummaries.find(
-                    (s) => s.customer.id === toast.receiptCustomerId
-                  );
-                  if (summary) handleOpenWhatsApp(summary);
-                }}
-                className="text-xs font-semibold text-emerald-300 hover:text-emerald-200 inline-flex items-center gap-1 whitespace-nowrap"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>{t.sendReceiptLink}</span>
-              </button>
-            )}
+            {(() => {
+              const receiptSummary = toast.receiptCustomerId
+                ? allSummaries.find((s) => s.customer.id === toast.receiptCustomerId)
+                : undefined;
+              if (!receiptSummary) return null;
+              return (
+                <a
+                  href={buildCustomerReminderHref(
+                    receiptSummary.customer,
+                    receiptSummary.balance,
+                    settings
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-emerald-300 hover:text-emerald-200 inline-flex items-center gap-1 whitespace-nowrap"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>{t.sendReceiptLink}</span>
+                </a>
+              );
+            })()}
             {toast.onUndo && (
               <button
                 type="button"
@@ -1307,7 +1303,9 @@ export default function App() {
             : selectedSummary?.customer.name
         }
         customers={
-          !selectedSummary && !entryModalState.editingEntry ? customers : undefined
+          !selectedSummary && !entryModalState.editingEntry
+            ? overdueOrderedCustomers
+            : undefined
         }
         summaries={allSummaries}
         settings={settings}
@@ -1319,7 +1317,6 @@ export default function App() {
         t={t}
         onSave={handleSaveEntry}
         onSaveUpiId={(upiId) => handleSaveSettings({ ...settings, upiId })}
-        onSendReminder={handleOpenWhatsApp}
         onSelectCustomerForStatement={(id) => {
           setSelectedCustomerId(id);
           setStatementCustomerId(id);
@@ -1334,15 +1331,6 @@ export default function App() {
           }))
         }
         onPreviewImage={(url) => setPreviewImageUrl(url)}
-      />
-
-      <WhatsAppModal
-        open={Boolean(whatsappTarget)}
-        customer={whatsappTarget?.customer ?? null}
-        outstandingBalance={whatsappTarget?.balance ?? 0}
-        settings={settings}
-        t={t}
-        onClose={() => setWhatsappTarget(null)}
       />
 
       <ConfirmModal

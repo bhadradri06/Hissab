@@ -22,7 +22,7 @@ import {
   getTodayISO,
 } from '../utils/ledger';
 import { getLocalizedCustomerName } from '../utils/transliterate';
-import { buildUpiPaymentLink } from '../utils/whatsapp';
+import { buildCustomerReminderHref, buildUpiPaymentLink } from '../utils/whatsapp';
 
 interface CustomerDetailViewProps {
   summary: CustomerSummary;
@@ -35,7 +35,6 @@ interface CustomerDetailViewProps {
   onAddEntry: (type: EntryType) => void;
   onEditEntry: (entry: LedgerEntry) => void;
   onDeleteEntry: (entry: LedgerEntry) => void;
-  onSendReminder: () => void;
   onSaveUpiId: (upiId: string) => Promise<void> | void;
   onExportCsv: () => void;
   onOpenStatement: () => void;
@@ -53,7 +52,6 @@ export function CustomerDetailView({
   onAddEntry,
   onEditEntry,
   onDeleteEntry,
-  onSendReminder,
   onSaveUpiId,
   onExportCsv,
   onOpenStatement,
@@ -231,15 +229,27 @@ export function CustomerDetailView({
 
         {/* 4-Button Hero Action Bar (matching attached reference snip) */}
         <div className="relative z-10 flex flex-wrap items-center gap-2.5 no-print">
-          <button
-            type="button"
-            onClick={onSendReminder}
-            disabled={balance <= 0}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F7A3F] hover:bg-[#138c49] border border-emerald-400/25 disabled:opacity-45 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors shadow-xs"
-          >
-            <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>{t.sendReminder}</span>
-          </button>
+          {balance > 0 ? (
+            <a
+              href={buildCustomerReminderHref(customer, balance, settings)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.sendReminder} - ${customer.name}`}
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F7A3F] hover:bg-[#138c49] border border-emerald-400/25 text-xs sm:text-sm font-semibold text-white inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors shadow-xs"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>{t.sendReminder}</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0F7A3F] border border-emerald-400/25 opacity-45 cursor-not-allowed text-xs sm:text-sm font-semibold text-white inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors shadow-xs"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>{t.sendReminder}</span>
+            </button>
+          )}
 
           {upiLink && collectibleAmount > 0 ? (
             <a

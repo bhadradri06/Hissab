@@ -3,24 +3,29 @@ import type { CustomerSummary, LanguageCode } from '../types';
 import type { TranslationDict } from '../i18n/translations';
 import { formatIndianDate, formatINR } from '../utils/ledger';
 import { getLocalizedCustomerName } from '../utils/transliterate';
+import { buildCustomerReminderHref } from '../utils/whatsapp';
 
 interface CustomerCardProps {
   summary: CustomerSummary;
+  shopName: string;
+  upiId: string;
   language: LanguageCode;
   t: TranslationDict;
   onSelect: (customerId: string) => void;
-  onSendReminder: (summary: CustomerSummary) => void;
 }
 
 export function CustomerCard({
   summary,
+  shopName,
+  upiId,
   language,
   t,
   onSelect,
-  onSendReminder,
 }: CustomerCardProps) {
   const { customer, balance, status, lastPaymentDate, daysSinceLastPayment } = summary;
   const localizedName = getLocalizedCustomerName(customer.name, language);
+  const reminderHref =
+    balance > 0 ? buildCustomerReminderHref(customer, balance, { shopName, upiId }) : null;
 
   const statusMeta = {
     overdue: {
@@ -118,10 +123,11 @@ export function CustomerCard({
           <ChevronRight className="w-4 h-4 text-stone-400 dark:text-stone-500 shrink-0 hidden sm:block" />
         </button>
 
-        {balance > 0 && (
-          <button
-            type="button"
-            onClick={() => onSendReminder(summary)}
+        {reminderHref && (
+          <a
+            href={reminderHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 flex items-center justify-center gap-1.5 shrink-0 transition-colors"
             title={t.sendReminder}
             aria-label={`${t.sendReminder} - ${customer.name}`}
@@ -130,7 +136,7 @@ export function CustomerCard({
             <span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">
               {t.sendReminder}
             </span>
-          </button>
+          </a>
         )}
       </div>
     </div>

@@ -7,6 +7,7 @@ import { DemoUpiNotice } from './DemoUpiNotice';
 
 interface CustomerListViewProps {
   summaries: CustomerSummary[];
+  shopName: string;
   upiId: string;
   language: LanguageCode;
   searchQuery: string;
@@ -16,13 +17,13 @@ interface CustomerListViewProps {
   onFilterChange: (f: CustomerFilter) => void;
   onAddCustomer: () => void;
   onSelectCustomer: (customerId: string) => void;
-  onSendReminder: (summary: CustomerSummary) => void;
   onExportAllCsv: () => void;
   onSetShopUpiId: () => void;
 }
 
 export function CustomerListView({
   summaries,
+  shopName,
   upiId,
   language,
   searchQuery,
@@ -32,7 +33,6 @@ export function CustomerListView({
   onFilterChange,
   onAddCustomer,
   onSelectCustomer,
-  onSendReminder,
   onExportAllCsv,
   onSetShopUpiId,
 }: CustomerListViewProps) {
@@ -114,10 +114,11 @@ export function CustomerListView({
             <CustomerCard
               key={summary.customer.id}
               summary={summary}
+              shopName={shopName}
+              upiId={upiId}
               language={language}
               t={t}
               onSelect={onSelectCustomer}
-              onSendReminder={onSendReminder}
             />
           ))}
         </div>

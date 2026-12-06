@@ -78,7 +78,6 @@ interface DashboardViewProps {
     note: string;
   }) => Promise<void> | void;
   onSelectCustomer: (customerId: string) => void;
-  onSendReminder: (summary: CustomerSummary) => void;
   onOpenCustomersTab: (initialFilter?: CustomerFilter) => void;
   onOpenTodaysCollections: () => void;
   onOpenOverdueTab: () => void;
@@ -103,7 +102,6 @@ export function DashboardView({
   onOpenRecordEntry,
   onQuickSaveEntry,
   onSelectCustomer,
-  onSendReminder,
   onOpenCustomersTab,
   onOpenTodaysCollections,
   onOpenOverdueTab,
@@ -545,10 +543,11 @@ export function DashboardView({
                   <CustomerCard
                     key={summary.customer.id}
                     summary={summary}
+                    shopName={shopName}
+                    upiId={upiId}
                     language={language}
                     t={t}
                     onSelect={onSelectCustomer}
-                    onSendReminder={onSendReminder}
                   />
                 ))}
               </div>

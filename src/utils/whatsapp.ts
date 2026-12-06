@@ -73,3 +73,17 @@ export function buildWhatsAppUrl(phone10Digits: string, message: string): string
   const cleanPhone = phone10Digits.replace(/\D/g, '').slice(-10);
   return `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
+
+export function buildCustomerReminderHref(
+  customer: Customer,
+  outstandingBalance: number,
+  shopInfo: { shopName: string; upiId: string }
+): string {
+  const { message } = buildReminderMessage(customer, outstandingBalance, {
+    language: 'en',
+    shopName: shopInfo.shopName,
+    upiId: shopInfo.upiId,
+    overdueThresholdDays: 7,
+  });
+  return buildWhatsAppUrl(customer.phone, message);
+}

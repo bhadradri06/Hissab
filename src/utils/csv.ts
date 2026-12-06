@@ -1,5 +1,11 @@
 import type { CustomerSummary, LedgerEntry } from '../types';
-import { formatIndianDate, getTodayISO, roundCurrency, sortEntriesNewestFirst } from './ledger';
+import {
+  compareSummariesByOverdue,
+  formatIndianDate,
+  getTodayISO,
+  roundCurrency,
+  sortEntriesNewestFirst,
+} from './ledger';
 
 function escapeCsvCell(value: string | number): string {
   const str = String(value ?? '');
@@ -56,7 +62,7 @@ export function exportAllCustomersCsv(
     entriesByCustomer.set(entry.customerId, arr);
   }
 
-  for (const summary of summaries) {
+  for (const summary of [...summaries].sort(compareSummariesByOverdue)) {
     const custEntries = sortEntriesNewestFirst(
       entriesByCustomer.get(summary.customer.id) ?? []
     );
@@ -131,7 +137,7 @@ export function exportOutstandingCustomersCsv(summaries: CustomerSummary[]): voi
   const rows: Array<Array<string | number>> = [HEADERS];
   const dueSummaries = summaries
     .filter((s) => s.balance > 0)
-    .sort((a, b) => b.balance - a.balance);
+    .sort(compareSummariesByOverdue);
 
   for (const s of dueSummaries) {
     rows.push([

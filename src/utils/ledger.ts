@@ -216,6 +216,21 @@ export function computeCustomerSummary(
   };
 }
 
+export function compareSummariesByOverdue(a: CustomerSummary, b: CustomerSummary): number {
+  const aHasDue = a.balance > 0;
+  const bHasDue = b.balance > 0;
+  if (aHasDue !== bHasDue) return bHasDue ? 1 : -1;
+
+  if (aHasDue && bHasDue) {
+    const aDays = a.daysSinceLastPayment ?? 0;
+    const bDays = b.daysSinceLastPayment ?? 0;
+    if (bDays !== aDays) return bDays - aDays;
+  }
+
+  if (b.balance !== a.balance) return b.balance - a.balance;
+  return a.customer.name.localeCompare(b.customer.name);
+}
+
 export function computeAllSummaries(
   customers: Customer[],
   entries: LedgerEntry[],
@@ -233,14 +248,16 @@ export function computeAllSummaries(
     }
   }
 
-  return customers.map((customer) =>
-    computeCustomerSummary(
-      customer,
-      entriesByCustomer.get(customer.id) ?? [],
-      overdueThresholdDays,
-      todayISO
+  return customers
+    .map((customer) =>
+      computeCustomerSummary(
+        customer,
+        entriesByCustomer.get(customer.id) ?? [],
+        overdueThresholdDays,
+        todayISO
+      )
     )
-  );
+    .sort(compareSummariesByOverdue);
 }
 
 export function computeDashboardMetrics(
