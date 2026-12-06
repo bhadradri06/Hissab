@@ -120,7 +120,7 @@ export function RecentEntriesView({
                             className="w-8 h-8 rounded-lg object-cover border border-stone-200 dark:border-emerald-800"
                           />
                           <span className="text-xs font-medium text-stone-700 dark:text-stone-300 inline-flex items-center gap-1">
-                            <ImageIcon className="w-3.5 h-3.5 text-stone-500" />
+                            <ImageIcon className="w-3.5 h-3.5 text-stone-500 dark:text-stone-400" />
                             {t.previewScreenshot}
                           </span>
                         </button>

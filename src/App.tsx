@@ -201,14 +201,32 @@ export default function App() {
     onConfirm: () => {},
   });
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+  const applyThemeToDom = (nextTheme: 'light' | 'dark') => {
+    const isDark = nextTheme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.style.colorScheme = nextTheme;
+    if (document.body) {
+      document.body.classList.toggle('dark', isDark);
+    }
     try {
-      localStorage.setItem('hisaab_theme', theme);
+      localStorage.setItem('hisaab_theme', nextTheme);
     } catch {
       // ignore
     }
+  };
+
+  useEffect(() => {
+    applyThemeToDom(theme);
   }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      applyThemeToDom(next);
+      return next;
+    });
+  };
 
   const showToast = (nextToast: UndoToastState) => {
     if (toastTimerRef.current !== null) {
@@ -921,8 +939,9 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              className="min-h-[38px] min-w-[38px] md:min-h-[40px] md:min-w-[40px] rounded-xl border border-stone-200 dark:border-emerald-900 bg-white dark:bg-[#0B1411] hover:bg-stone-50 dark:hover:bg-emerald-950 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-colors"
+              onClick={handleToggleTheme}
+              aria-pressed={theme === 'dark'}
+              className="min-h-[38px] min-w-[38px] md:min-h-[40px] md:min-w-[40px] rounded-xl border border-stone-200 dark:border-emerald-900 bg-white dark:bg-[#0B1411] hover:bg-stone-50 dark:hover:bg-emerald-950 text-stone-700 dark:text-stone-200 flex items-center justify-center transition-colors cursor-pointer"
               aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
               title={theme === 'dark' ? t.switchToLight : t.switchToDark}
             >

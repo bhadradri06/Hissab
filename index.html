@@ -19,9 +19,10 @@
       (function () {
         try {
           var saved = localStorage.getItem('hisaab_theme');
-          if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
+          var isDark = saved === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
         } catch (e) {}
       })();
     </script>

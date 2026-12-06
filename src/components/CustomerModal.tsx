@@ -137,7 +137,7 @@ export function CustomerModal({
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Ramesh Kumar"
               autoFocus
-              className="w-full min-h-[46px] rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+              className="w-full min-h-[46px] rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
             />
           </div>
 
@@ -157,7 +157,7 @@ export function CustomerModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/[^\d\s+-]/g, ''))}
                 placeholder="9876543210"
-                className="w-full min-h-[46px] px-3.5 py-2.5 text-base font-num text-stone-900 dark:text-stone-100 bg-transparent placeholder:text-stone-400 focus:outline-none"
+                className="w-full min-h-[46px] px-3.5 py-2.5 text-base font-num text-stone-900 dark:text-stone-100 bg-transparent placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none"
               />
             </div>
           </div>
@@ -172,7 +172,7 @@ export function CustomerModal({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Shop / Street / Area"
-              className="w-full min-h-[46px] rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+              className="w-full min-h-[46px] rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
             />
           </div>
 
@@ -186,7 +186,7 @@ export function CustomerModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Monthly ration, pays on 5th..."
-              className="w-full rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+              className="w-full rounded-xl border border-stone-300 dark:border-emerald-800 bg-white dark:bg-[#0B1411] px-3.5 py-2.5 text-base text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
             />
           </div>
 

@@ -381,7 +381,7 @@ export function CustomerDetailView({
               </span>
             </div>
             <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">{t.scanToPayUpi}</p>
-            <p className="mt-1 text-xs font-num text-stone-500">{settings.upiId}</p>
+            <p className="mt-1 text-xs font-num text-stone-600 dark:text-stone-400">{settings.upiId}</p>
           </div>
         </div>
       )}
@@ -592,7 +592,7 @@ export function CustomerDetailView({
                             className="w-10 h-10 rounded-lg object-cover border border-stone-200 dark:border-emerald-800"
                           />
                           <span className="text-xs font-medium text-stone-700 dark:text-stone-300 inline-flex items-center gap-1">
-                            <ImageIcon className="w-3.5 h-3.5 text-stone-500" />
+                            <ImageIcon className="w-3.5 h-3.5 text-stone-500 dark:text-stone-400" />
                             {t.previewScreenshot}
                           </span>
                         </button>

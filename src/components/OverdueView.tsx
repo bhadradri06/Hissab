@@ -85,7 +85,7 @@ export function OverdueView({
                 className={`font-num text-[11px] ${
                   active
                     ? 'text-emerald-700 dark:text-emerald-200'
-                    : 'text-stone-500 dark:text-stone-500'
+                    : 'text-stone-500 dark:text-stone-400'
                 }`}
               >
                 ({f.count})
